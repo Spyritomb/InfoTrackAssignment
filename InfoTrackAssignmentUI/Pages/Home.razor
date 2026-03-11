@@ -1,0 +1,76 @@
+﻿@page "/"
+@using Radzen.Blazor
+@using Shared.Models
+@using InfoTrackAssignmentUI.Helpers
+@inject NotificationService NotificationService
+
+<div id="Home_cpn">
+    <RadzenNotification />
+    <RadzenRow>
+        <RadzenColumn Size="12">
+            <h1>InfoTrack Dashboard</h1>
+        </RadzenColumn>
+        <RadzenColumn Size="12" />
+        <RadzenColumn Size="12" />
+        <RadzenColumn Size="12">
+            <RadzenDropDown Data="@Constants.Countries"
+                            @bind-Value="selectedCounty"
+                            Placeholder="Select a county"
+                            Style="width: 200px; margin-bottom: 1rem;"
+                            Change="@OnCountyChanged"
+                            Disabled="@isTableLoading" />
+        </RadzenColumn>
+        <RadzenColumn Size="12">
+            <div>
+                Enabling "Refetch Data" will rescrape the source for new Solicitors, else will fetch the ones from the database.
+            </div>
+            <RadzenLabel Text="Refetch Data" Component="switch" />
+            <RadzenSwitch @bind-Value=@refreshData Change="OnRefreshChanged" Name="switch" />
+        </RadzenColumn>
+        <RadzenColumn Size="12" />
+        <RadzenColumn Size="12" />
+    </RadzenRow>
+
+    <RadzenDataGrid Data="@solicitors" TItem="Solicitor" AllowPaging="true" AllowSorting="true" AllowFiltering="true" Responsive="true" AllowColumnResize="true" AllowColumnReorder="true" PageSize="10" IsLoading=isTableLoading>
+        <Columns>
+            <RadzenDataGridColumn TItem="Solicitor" Property="Name" Title="Name">
+                <Template Context="solicitor">
+                    @if (string.IsNullOrEmpty(solicitor.Logo))
+                    {
+                        <span>@solicitor.Name.SanitizeSolicitorName()</span>
+                    }
+                    else
+                    {
+                        <RadzenLink Path="@(Constants.ScrapeSiteBaseUrl + solicitor.Logo)" target="_blank">
+                            @solicitor.Name.SanitizeSolicitorName()
+                        </RadzenLink>
+                    }
+                </Template>
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Solicitor" Property="Phone" Title="Phone">
+                <Template Context="solicitor">
+                    <RadzenLink Path="@("tel:" + solicitor.Phone)" target="_blank">
+                        @solicitor.Phone
+                    </RadzenLink>
+                </Template>
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Solicitor" Property="Address" Title="Address">
+                <Template Context="solicitor">
+                    <RadzenLink Path="@solicitor.Address.GetGoogleMapsLink()" target="_blank">
+                        @solicitor.Address
+                    </RadzenLink>
+                </Template>
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Solicitor" Property="Website" Title="Website">
+                <Template Context="solicitor">
+                    <RadzenLink Path="@solicitor.Website" target="_blank">
+                        @solicitor.Website
+                    </RadzenLink>
+                </Template>
+            </RadzenDataGridColumn>
+            <RadzenDataGridColumn TItem="Solicitor" Property="Rating" Title="Rating" />
+            <RadzenDataGridColumn TItem="Solicitor" Property="RatingCounts" Title="Rating Count" />
+            <RadzenDataGridColumn TItem="Solicitor" Property="County" Title="County" />
+        </Columns>
+    </RadzenDataGrid>
+</div>

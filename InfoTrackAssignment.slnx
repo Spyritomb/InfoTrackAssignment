@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="InfoTrackAssignment/InfoTrackAssignment.csproj" />
+  <Project Path="InfoTrackAssignmentUI/InfoTrackAssignmentUI.csproj" />
+  <Project Path="Shared/Shared.csproj" Id="afc9648a-0a6c-4bc1-a74d-8bbda7200405" />
+</Solution>
