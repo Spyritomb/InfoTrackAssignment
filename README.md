@@ -3,7 +3,17 @@ InfoTrack Assignment
 
 I suggest running it without a debugger, as navigating to external sources such us the website of a solicitor, triggers brekapoints is VS.
 
-No setup is needed, just clone solution and run.
+Steps for setup:
+1) Multi project start up
+<img width="302" height="145" alt="image" src="https://github.com/user-attachments/assets/81e3e57c-df8f-4ddc-af41-d57911dfcc98" />
+
+<img width="918" height="577" alt="image" src="https://github.com/user-attachments/assets/4a932bdf-5d7c-4ad9-9a5c-a0e2d93222dc" />
+
+2) Start without debugging to avoid breakpoints form outside sources.
+<img width="270" height="64" alt="image" src="https://github.com/user-attachments/assets/5645c6f1-df05-4976-a35d-2e6c55111a4e" />
+
+
+
 
 Some Notes:
 1) Could have used Blazor server, safer in aspect of code visibility, scraper would not need an API since it would be requested via a server
